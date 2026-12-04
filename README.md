@@ -19,14 +19,12 @@ This repository hosts the code for a fast Structure-from-Motion pipeline for sur
 ## Table of contents
 
 <!--toc:start-->
-- [A Fast Framework for Metric 3D Reconstructions and Vision-Based Tracking for Surgical Robotic Platforms](#a-fast-framework-for-metric-3d-reconstructions-and-vision-based-tracking-for-surgical-robotic-platforms)
-  - [Table of contents](#table-of-contents)
-  - [Pipeline Overview](#pipeline-overview)
-  - [Installation](#installation)
-  - [Usage](#usage)
-  - [Datasets](#datasets)
-  - [Citation](#citation)
-  - [License](#license)
+- [Pipeline Overview](#pipeline-overview)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Datasets](#datasets)
+- [Citation](#citation)
+- [License](#license)
 <!--toc:end-->
 
 
