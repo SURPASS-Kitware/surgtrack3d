@@ -14,10 +14,10 @@ Juan Antonio Barragan, Brendan Burkhart, Balazs Vagvolgyi, Roger D. Soberanis-Mu
 
 ## Overview
 
-This repository hosts the code for a fast framework that gives surgical robotic platforms:
+This repository hosts the code for a fast Structure-from-Motion pipeline for surgical robotic platforms. The main features are:
 
-- **Metric 3D reconstruction** of the surgical scene using a Structure-from-Motion (SfM) pipeline.
-- **Vision-based tracking** during surgery.
+- **Metric sparse 3D reconstructions** and camera pose optimization by using robot kinematics during bundle adjustment.
+- **Mesh generation** with a volumetric fusion approach.
 
 ### Pipeline
 
