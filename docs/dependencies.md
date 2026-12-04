@@ -4,15 +4,15 @@
 
 The code is modular: install only what you need. `fast_tissue_rec` has a small CPU-only core plus optional extras, and the CUDA kernel is only compiled when a CUDA compiler is available.
 
-| You want to run | Install | Needs |
-|---|---|---|
-| Rectification, feature tracking | `fast_tissue_rec` | nothing beyond Python |
-| + bundle adjustment (`run_slam`) | `kinematic_ba` + `fast_tissue_rec[ba]` | vcpkg (C++ build) |
-| + stereo depth estimation | `fast_tissue_rec[depth]` | CUDA 13.2, TensorRT engine |
-| + volumetric fusion | `fast_tissue_rec[fusion]` | CUDA 13.2 (`nvcc`, compiles the TSDF kernel) |
-| + visualization scripts | `fast_tissue_rec[viz]` | — |
-| Reconstruction evaluation (registration + RMSE) | `fast_tissue_rec[eval]` | nothing beyond Python (no CUDA) |
-| Full pipeline (`python -m fast_tissue_rec`) | `kinematic_ba` + `fast_tissue_rec[all]` | all of the above |
+| You want to run                                 | Install                                 | Needs                                        |
+| ----------------------------------              | ----------------------                  | ---------------                              |
+| Rectification, feature tracking                 | `fast_tissue_rec`                       | nothing beyond Python                        |
+| + bundle adjustment (`run_slam`)                | `kinematic_ba` + `fast_tissue_rec[ba]`  | vcpkg (C++ build)                            |
+| + stereo depth estimation                       | `fast_tissue_rec[depth]`                | CUDA 13.2, TensorRT engine                   |
+| + volumetric fusion                             | `fast_tissue_rec[fusion]`               | CUDA 13.2 (`nvcc`, compiles the TSDF kernel) |
+| + visualization scripts                         | `fast_tissue_rec[viz]`                  | —                                            |
+| Reconstruction evaluation (registration + RMSE) | `fast_tissue_rec[eval]`                 | nothing beyond Python (no CUDA)              |
+| Full pipeline (`python -m fast_tissue_rec`)     | `kinematic_ba` + `fast_tissue_rec[all]` | all of the above                             |
 
 Extras can be combined, e.g. `fast_tissue_rec[depth,viz]`.
 
@@ -21,6 +21,16 @@ Exact tested versions are kept per package in `src/kinematic_ba/requirements.txt
 ## Dependencies
 
 This code is built and tested on Ubuntu 24.04, with the system version of Python (3.12) and CUDA v13.2. Newer releases may work.
+
+> **TL;DR:** once CUDA and vcpkg are installed, set these environment variables before running `pip install` (e.g. in your `~/.bashrc`):
+>
+> ```sh
+> # for pycuda, fusion and depth
+> export PATH=/usr/local/cuda-13.2/bin:$PATH
+> # for bundle adjustment
+> export VCPKG_ROOT=/home/user/vcpkg/
+> export PATH=$PATH:$VCPKG_ROOT
+> ```
 
 - **kinematic_ba** needs [vcpkg](https://vcpkg.io) with `VCPKG_ROOT` defined, plus a few system build tools. See [src/kinematic_ba/README.md](../src/kinematic_ba/README.md) for the full build instructions.
 - **fast_tissue_rec[depth]** and **[fusion]** need the CUDA Toolkit v13.2 (for `nvcc` and the CUDA runtime used by cupy/pycuda). They are independent: `[fusion]` works on precomputed depth maps and needs neither TensorRT nor the engine. TensorRT 11.1 is installed from pip; its version must match the one used to build the FoundationStereo engine (`trtexec` comes with a full TensorRT install, see below).
